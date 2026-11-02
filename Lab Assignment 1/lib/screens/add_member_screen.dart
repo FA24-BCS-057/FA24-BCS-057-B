@@ -45,12 +45,12 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
   void initState() {
     super.initState();
     if (widget.prefillSampleForPreview) {
-      _nameCtrl.text = 'Hina Farooq';
-      _emailCtrl.text = 'hina.farooq@cuivehari.edu.pk';
+      _nameCtrl.text = 'Huraira';
+      _emailCtrl.text = 'huraira@gmail.com';
       _ageCtrl.text = '21';
-      _gender = 'Female';
-      _department = 'Computer Science';
-      _selectedColor = 0xFFDB2777;
+      _gender = 'Male';
+      _department = 'Software Engineering';
+      _selectedColor = 0xFF059669;
     }
   }
 

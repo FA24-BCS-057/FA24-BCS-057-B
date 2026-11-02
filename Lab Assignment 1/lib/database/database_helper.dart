@@ -11,11 +11,20 @@ class DatabaseHelper {
 
   static final DatabaseHelper instance = DatabaseHelper._internal();
   static Database? _database;
-  static const String _webStorageKey = 'campus_vault_members_v1';
+  static const String _webStorageKey = 'campus_vault_members_v2';
 
   static List<MemberModel> get defaultSeedMembers => const [
         MemberModel(
           id: 1,
+          name: 'Harry',
+          email: 'harry114@gmail.com',
+          age: 20,
+          gender: 'Male',
+          department: 'Computer Science',
+          avatarColorHex: 0xFF0284C7,
+        ),
+        MemberModel(
+          id: 2,
           name: 'Samiya',
           email: 'samiya@gmail.com',
           age: 20,
@@ -24,22 +33,13 @@ class DatabaseHelper {
           avatarColorHex: 0xFF4F46E5,
         ),
         MemberModel(
-          id: 2,
-          name: 'Ayesha Tariq',
-          email: 'ayesha.tariq@cuivehari.edu.pk',
-          age: 21,
-          gender: 'Female',
-          department: 'Software Engineering',
-          avatarColorHex: 0xFFDB2777,
-        ),
-        MemberModel(
           id: 3,
-          name: 'Bilal Mahmood',
-          email: 'bilal.mahmood@gmail.com',
-          age: 22,
+          name: 'Huraira',
+          email: 'huraira@gmail.com',
+          age: 21,
           gender: 'Male',
-          department: 'Artificial Intelligence',
-          avatarColorHex: 0xFF0284C7,
+          department: 'Software Engineering',
+          avatarColorHex: 0xFF059669,
         ),
       ];
 
@@ -83,13 +83,13 @@ class DatabaseHelper {
     final raw = prefs.getString(_webStorageKey);
     if (raw == null) {
       await _saveWebMembers(defaultSeedMembers);
-      return List<MemberModel>.from(defaultSeedMembers.reversed);
+      return List<MemberModel>.from(defaultSeedMembers);
     }
     final decoded = jsonDecode(raw) as List<dynamic>;
     final items = decoded
         .map((e) => MemberModel.fromMap(Map<String, dynamic>.from(e as Map)))
         .toList();
-    items.sort((a, b) => (b.id ?? 0).compareTo(a.id ?? 0));
+    items.sort((a, b) => (a.id ?? 0).compareTo(b.id ?? 0));
     return items;
   }
 
@@ -120,7 +120,7 @@ class DatabaseHelper {
       return _loadWebMembers();
     }
     final db = await database;
-    final rows = await db.query('members', orderBy: 'id DESC');
+    final rows = await db.query('members', orderBy: 'id ASC');
     return rows.map(MemberModel.fromMap).toList();
   }
 

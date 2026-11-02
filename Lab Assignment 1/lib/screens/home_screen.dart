@@ -44,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (widget.openDeleteDialogOnStart && _members.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _confirmDelete(_members.first);
+        if (mounted) _confirmDelete(_members.last);
       });
     }
   }
