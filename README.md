@@ -1,4 +1,4 @@
-# CSC303 â€” Mobile Application Development
+# CSC303 - Mobile Application Development
 
 - **Student Name:** Samiya
 - **Registration No:** FA24-BCS-057
@@ -14,3 +14,4 @@
 | [Quiz 1](./Quiz%201) | Basic Flutter UI Widgets (CLO-1) | Completed |
 | [Lab Assignment 1](./Lab%20Assignment%201) | SQLite Offline CRUD Directory (CLO-2) | Completed |
 | [Quiz 2](./Quiz%202) | MediCare+ Doctor App with SQLite & File Upload (CLO-2) | Completed |
+| [PDF Reader Lab Mid](./PDF%20Reader%20Lab%20Mid) | PDF Reader 057 - Emerald Atelier PDF Studio, Scanner & PageSnap (Lab Mid) | Completed |
