@@ -1,0 +1,35 @@
+# Secrets & Environment Variables (NEVER commit real credentials!)
+.env
+.env.local
+.env.production
+backend/.env
+contracts/.env
+mobile/.env
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Dependencies & Build Artifacts
+node_modules/
+backend/dist/
+backend/data/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/app/
+mobile/build/windows/
+mobile/build/ios/
+mobile/build/unit_test_assets/
+VOTEX-Android.apk
+
+# Keep mobile/build/web deployable on Vercel if needed, or remove comment to ignore:
+# mobile/build/web/
+
+# OS & Editor Noise
+.DS_Store
+Thumbs.db
+*.log

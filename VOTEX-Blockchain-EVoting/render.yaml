@@ -1,0 +1,59 @@
+# ==============================================================================
+# VOTEX — Render.com Production Blueprint (Backend API)
+# Connect this repository on https://dashboard.render.com -> New -> Blueprint
+# ==============================================================================
+services:
+  - type: web
+    name: votex-backend-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/v1/system/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: EMAIL_PROVIDER
+        value: AUTO
+      - key: RESEND_FROM_EMAIL
+        value: "VOTEX Civic <onboarding@resend.dev>"
+      - key: SEPOLIA_CHAIN_ID
+        value: "11155111"
+      - key: SEPOLIA_RPC_URL
+        value: "https://ethereum-sepolia-rpc.publicnode.com"
+      - key: NADRA_ADAPTER_MODE
+        value: UNCONFIGURED
+      - key: FACE_PROVIDER
+        value: UNCONFIGURED
+      # Auto-generated cryptographically strong production secrets
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CNIC_HMAC_PEPPER
+        generateValue: true
+      - key: CNIC_AES_KEY_HEX
+        generateValue: true
+      - key: BALLOT_HMAC_SECRET
+        generateValue: true
+      - key: KYC_DOC_SIGNING_SECRET
+        generateValue: true
+      # User-supplied production credentials (enter inside Render Dashboard -> Environment)
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
