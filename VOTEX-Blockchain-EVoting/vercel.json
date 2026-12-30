@@ -1,9 +1,7 @@
 {
   "version": 2,
   "name": "votex-digital-democracy",
-  "framework": null,
-  "buildCommand": "",
-  "outputDirectory": "mobile/build/web",
+  "outputDirectory": "web-dist",
   "rewrites": [
     {
       "source": "/(.*)",
