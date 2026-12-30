@@ -17,15 +17,15 @@ class AppConfig {
   static const String legacyEvtToken =
       '0x80F11925940F0aEF883B03B17fD9A4220aBF4302';
 
+  static const String defaultLiveApiUrl =
+      'https://votex-evoting-api.onrender.com/api/v1';
+
   static String get apiBaseUrl {
     if (runtimeApiUrlOverride != null && runtimeApiUrlOverride!.trim().isNotEmpty) {
       return runtimeApiUrlOverride!.trim();
     }
     if (_envApiUrl.isNotEmpty) return _envApiUrl;
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:4000/api/v1';
-    }
-    return 'http://127.0.0.1:4000/api/v1';
+    return defaultLiveApiUrl;
   }
 
   static bool get isDesktopPlatform =>

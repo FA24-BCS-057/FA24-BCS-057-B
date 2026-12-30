@@ -59,19 +59,21 @@ class VotexApiClient {
     );
   }
 
+  static const Duration _requestTimeout = Duration(seconds: 45);
+
   Future<Map<String, dynamic>> get(String path, {Map<String, String>? query}) async {
     try {
       final res = await _http
           .get(_uri(path, query), headers: _headers())
-          .timeout(const Duration(seconds: 8));
+          .timeout(_requestTimeout);
       return _handle(res);
     } on ApiException {
       rethrow;
     } catch (e) {
-      throw ApiException(
+      throw const ApiException(
         statusCode: 0,
         code: 'NETWORK_ERROR',
-        message: 'Cannot reach VOTEX API (${AppConfig.apiBaseUrl}). Ensure backend is running.',
+        message: 'Unable to reach VOTEX cloud server. Please check your internet connection and retry.',
       );
     }
   }
@@ -80,15 +82,15 @@ class VotexApiClient {
     try {
       final res = await _http
           .post(_uri(path), headers: _headers(), body: jsonEncode(body ?? {}))
-          .timeout(const Duration(seconds: 10));
+          .timeout(_requestTimeout);
       return _handle(res);
     } on ApiException {
       rethrow;
     } catch (_) {
-      throw ApiException(
+      throw const ApiException(
         statusCode: 0,
         code: 'NETWORK_ERROR',
-        message: 'Cannot reach VOTEX API (${AppConfig.apiBaseUrl}). Ensure backend is running.',
+        message: 'Unable to reach VOTEX cloud server. Please check your internet connection and retry.',
       );
     }
   }
@@ -97,15 +99,15 @@ class VotexApiClient {
     try {
       final res = await _http
           .put(_uri(path), headers: _headers(), body: jsonEncode(body ?? {}))
-          .timeout(const Duration(seconds: 10));
+          .timeout(_requestTimeout);
       return _handle(res);
     } on ApiException {
       rethrow;
     } catch (_) {
-      throw ApiException(
+      throw const ApiException(
         statusCode: 0,
         code: 'NETWORK_ERROR',
-        message: 'Cannot reach VOTEX API (${AppConfig.apiBaseUrl}).',
+        message: 'Unable to reach VOTEX cloud server. Please check your internet connection and retry.',
       );
     }
   }
@@ -114,15 +116,15 @@ class VotexApiClient {
     try {
       final res = await _http
           .patch(_uri(path), headers: _headers(), body: jsonEncode(body ?? {}))
-          .timeout(const Duration(seconds: 10));
+          .timeout(_requestTimeout);
       return _handle(res);
     } on ApiException {
       rethrow;
     } catch (_) {
-      throw ApiException(
+      throw const ApiException(
         statusCode: 0,
         code: 'NETWORK_ERROR',
-        message: 'Cannot reach VOTEX API (${AppConfig.apiBaseUrl}).',
+        message: 'Unable to reach VOTEX cloud server. Please check your internet connection and retry.',
       );
     }
   }
